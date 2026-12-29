@@ -78,6 +78,10 @@ WHEN = "2026-12-23T10:00:00+00:00"
         (USPS, "BB", ParcelStatus.IN_TRANSIT),
         (USPS, "DD", ParcelStatus.IN_TRANSIT),
         (USPS, "EF", ParcelStatus.IN_TRANSIT),
+        (USPS, "D0", ParcelStatus.IN_TRANSIT),
+        (USPS, "E0", ParcelStatus.IN_TRANSIT),
+        (USPS, "F0", ParcelStatus.IN_TRANSIT),
+        (USPS, "MF", ParcelStatus.IN_TRANSIT),
     ],
 )
 def test_each_mapped_code(source, code, expected):

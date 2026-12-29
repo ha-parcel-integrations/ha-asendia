@@ -63,6 +63,10 @@ _STATUS_MAP: dict[tuple[str, str], ParcelStatus] = {
     ("USPS TrackV2 API", "BB"): ParcelStatus.IN_TRANSIT,
     ("USPS TrackV2 API", "DD"): ParcelStatus.IN_TRANSIT,
     ("USPS TrackV2 API", "EF"): ParcelStatus.IN_TRANSIT,
+    ("USPS TrackV2 API", "D0"): ParcelStatus.IN_TRANSIT,
+    ("USPS TrackV2 API", "E0"): ParcelStatus.IN_TRANSIT,
+    ("USPS TrackV2 API", "F0"): ParcelStatus.IN_TRANSIT,
+    ("USPS TrackV2 API", "MF"): ParcelStatus.IN_TRANSIT,
 }
 
 # Mapped from the code's place in the sequence, never seen on a real parcel.
