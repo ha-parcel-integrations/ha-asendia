@@ -32,12 +32,10 @@ def reset_one_shot_warnings():
 def synthetic_statuses(monkeypatch):
     """Map invented rows for the states no real parcel has shown yet.
 
-    The coordinator's delivered, out-for-delivery and pickup paths need a
-    parcel in those states; the real map holds none of them.
+    The coordinator's pickup, return and problem paths need a parcel in
+    those states; the real map holds none of them.
     """
     for code, status in (
-        ("OFD", ParcelStatus.OUT_FOR_DELIVERY),
-        ("DLV", ParcelStatus.DELIVERED),
         ("PUP", ParcelStatus.AT_PICKUP_POINT),
         ("RET", ParcelStatus.RETURNING),
         ("EXC", ParcelStatus.PROBLEM),

@@ -1,8 +1,8 @@
 """Sample Asendia responses shared by the test modules.
 
 Built from the live shape with every identifier replaced. ``SYNTHETIC_SOURCE``
-rows stand in for the delivered, out-for-delivery and pickup wording no real
-parcel has shown yet; ``conftest.py`` maps them only inside the tests.
+rows stand in for the pickup, return and problem wording no real parcel has
+shown yet; ``conftest.py`` maps them only inside the tests.
 """
 
 from __future__ import annotations
@@ -166,40 +166,34 @@ def usps_relay_sample(code: str = ACTIVE_CODE) -> dict:
     )
 
 
-def _synthetic(code: str, top: list[dict]) -> dict:
+def _with_final_rows(code: str, top: list[dict]) -> dict:
     return response(code, [*top, *[dict(row) for row in A1_CHAIN]])
 
 
 def active_sample(code: str = ACTIVE_CODE) -> dict:
-    """An out-for-delivery parcel (synthetic final row)."""
-    return _synthetic(
+    """An out-for-delivery parcel."""
+    return _with_final_rows(
         code,
-        [
-            event(
-                SYNTHETIC_SOURCE, "OFD", "Out for delivery", "2026-12-28T08:46:00+00:00"
-            )
-        ],
+        [event(USPS, "DG", "Out for Delivery", "2026-12-28T08:46:00+00:00")],
     )
 
 
 def delivered_sample(
     code: str = DELIVERED_CODE, on: str = "2026-12-28T13:12:42+00:00"
 ) -> dict:
-    """A delivered parcel (synthetic final rows)."""
-    return _synthetic(
+    """A delivered parcel."""
+    return _with_final_rows(
         code,
         [
-            event(SYNTHETIC_SOURCE, "DLV", "Delivered", on),
-            event(
-                SYNTHETIC_SOURCE, "OFD", "Out for delivery", "2026-12-28T08:46:00+00:00"
-            ),
+            event(USPS, "I0", "Delivered", on),
+            event(USPS, "DG", "Out for Delivery", "2026-12-28T08:46:00+00:00"),
         ],
     )
 
 
 def pickup_sample(code: str = ACTIVE_CODE) -> dict:
     """A parcel waiting at a pickup point (synthetic final row)."""
-    return _synthetic(
+    return _with_final_rows(
         code,
         [
             event(
@@ -213,11 +207,11 @@ def pickup_sample(code: str = ACTIVE_CODE) -> dict:
 
 
 def collected_sample(code: str = ACTIVE_CODE) -> dict:
-    """A pickup parcel that was collected (synthetic final rows)."""
-    return _synthetic(
+    """A pickup parcel that was collected (synthetic pickup row)."""
+    return _with_final_rows(
         code,
         [
-            event(SYNTHETIC_SOURCE, "DLV", "Delivered", "2026-12-28T16:00:00+00:00"),
+            event(USPS, "I0", "Delivered", "2026-12-28T16:00:00+00:00"),
             event(
                 SYNTHETIC_SOURCE,
                 "PUP",
@@ -230,7 +224,7 @@ def collected_sample(code: str = ACTIVE_CODE) -> dict:
 
 def status_sample(synthetic_code: str, code: str = ACTIVE_CODE) -> dict:
     """A parcel whose newest row is one synthetic code."""
-    return _synthetic(
+    return _with_final_rows(
         code,
         [
             event(

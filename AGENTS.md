@@ -86,10 +86,10 @@ you act in one of these areas:
   WARNING each; drop a code from that set once a parcel shows it.
 - **Piece ids:** an unknown 11-digit code is retried once as ten digits,
   hyphen, piece digit, because code entry drops the hyphen.
-- **Only `registered` and `in_transit` are mapped.** Out for delivery,
-  delivered, pickup point, return and problem wording has not been seen, so
-  `delivered` and `delivered_at` never fill yet and the delivered-skip never
-  triggers. The tests map invented rows (`SYNTHETIC_SOURCE` in
+- **Pickup point, return and problem are not mapped:** their wording has not
+  been seen. Out for delivery and delivered are known from the USPS source
+  only; another source's delivered row stays unmapped until a parcel shows
+  it. The tests map invented rows (`SYNTHETIC_SOURCE` in
   `tests/conftest.py`) to exercise those coordinator paths; never add them to
   the real map. `trackingProgress` is not a status signal.
 - **Clocks:** an explicit offset is kept; a naive `eventOn` is read as UTC
@@ -111,8 +111,8 @@ you act in one of these areas:
   in `raw` on purpose (maintainer, 2026-12-24); don't trim it.
 - **No outgoing split:** a recipient tracks a parcel sent to them; there is
   no consumer sending surface.
-- **Polling:** no ETA and no out-for-delivery mapping, so parcels poll on
-  the mid cadence.
+- **Polling:** no ETA, so a parcel goes to the hot cadence as soon as it is
+  out for delivery.
 
 ## Options and reloads
 

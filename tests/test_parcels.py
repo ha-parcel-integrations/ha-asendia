@@ -82,16 +82,23 @@ WHEN = "2026-12-23T10:00:00+00:00"
         (USPS, "E0", ParcelStatus.IN_TRANSIT),
         (USPS, "F0", ParcelStatus.IN_TRANSIT),
         (USPS, "MF", ParcelStatus.IN_TRANSIT),
+        (USPS, "DG", ParcelStatus.OUT_FOR_DELIVERY),
+        (USPS, "I0", ParcelStatus.DELIVERED),
     ],
 )
 def test_each_mapped_code(source, code, expected):
     assert map_event(event(source, code, "Any wording", WHEN)) is expected
 
 
-def test_the_real_map_holds_no_terminal_or_exception_state():
-    """Delivered, out-for-delivery, pickup, return and problem are still unseen."""
+def test_the_real_map_holds_no_pickup_or_exception_state():
+    """Pickup, return and problem are still unseen."""
     real = {status for key, status in _STATUS_MAP.items() if key[0] != SYNTHETIC_SOURCE}
-    assert real <= {ParcelStatus.REGISTERED, ParcelStatus.IN_TRANSIT}
+    assert real <= {
+        ParcelStatus.REGISTERED,
+        ParcelStatus.IN_TRANSIT,
+        ParcelStatus.OUT_FOR_DELIVERY,
+        ParcelStatus.DELIVERED,
+    }
 
 
 def test_a_code_is_never_mapped_without_its_source():
@@ -103,6 +110,10 @@ def test_a_code_is_never_mapped_without_its_source():
 def test_a_new_code_with_known_wording_maps_by_wording():
     row = event(A1_IMPORTED, "1.9", "Shipment Information Received", WHEN)
     assert map_event(row) is ParcelStatus.REGISTERED
+    row = event(USPS, "Z1", "Out for Delivery", WHEN)
+    assert map_event(row) is ParcelStatus.OUT_FOR_DELIVERY
+    row = event(USPS, "Z2", "Delivered", WHEN)
+    assert map_event(row) is ParcelStatus.DELIVERED
 
 
 def test_free_text_without_a_code_is_never_mapped(caplog):

@@ -13,7 +13,7 @@
 
 A custom Home Assistant integration that tracks your [Asendia](https://a1.asendiausa.com/tracking/) parcels: cross-border parcels sent through Asendia USA, from the moment the sender announces them, including the scans of the postal service Asendia hands them to. No account is needed — you enter the tracking code yourself, just like on Asendia's tracking page.
 
-> **Early release (0.9.x).** Asendia's own scans and the hand-over to a postal service have been seen on real parcels. The wording for out for delivery, delivered, pickup points and returns has not been seen yet: until it has, a parcel's status stays at its last known step and the integration logs a warning asking you to report the new wording.
+> **Early release (0.9.x).** Asendia's own scans, the hand-over to a postal service, out for delivery and delivered have been seen on real parcels. The wording for pickup points, returns and problems has not been seen yet: until it has, a parcel's status stays at its last known step and the integration logs a warning asking you to report the new wording.
 
 ## Contents
 
@@ -113,8 +113,8 @@ what your tracked parcels are actually doing:
 - A small, fixed per-hub offset is added on top, so not every Asendia
   hub out there polls at exactly the same second.
 
-Asendia publishes no delivery window and no out-for-delivery status has been
-seen yet, so in practice parcels poll on the normal 45-minute cadence.
+Asendia publishes no delivery window, so a parcel switches to the 15-minute
+cadence as soon as it is out for delivery.
 
 ## Removal
 
@@ -143,11 +143,12 @@ The `status` field is the carrier-agnostic enum shared by the whole integration 
 |---|---|
 | `registered` | The sender announced the parcel to Asendia, or the postal service it goes to expects it |
 | `in_transit` | Processed, sorted or dispatched by Asendia, or moving through the next postal service's network |
+| `out_for_delivery` | With the courier for delivery today |
+| `delivered` | Delivered |
 | `unknown` | Not found by Asendia's tracker yet, or a step we have not mapped yet |
 
-`out_for_delivery`, `at_pickup_point`, `delivered`, `returning` and `problem`
-are part of the shared vocabulary but have not been seen on an Asendia parcel
-yet. When a parcel reaches a step we do not know, it keeps its last known
+`at_pickup_point`, `returning` and `problem` are part of the shared vocabulary
+but have not been seen on an Asendia parcel yet. When a parcel reaches a step we do not know, it keeps its last known
 status and the integration logs a warning with a link to report it.
 
 The carrier's own human-readable text is always available as `raw_status`.

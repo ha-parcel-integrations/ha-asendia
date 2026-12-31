@@ -67,6 +67,8 @@ _STATUS_MAP: dict[tuple[str, str], ParcelStatus] = {
     ("USPS TrackV2 API", "E0"): ParcelStatus.IN_TRANSIT,
     ("USPS TrackV2 API", "F0"): ParcelStatus.IN_TRANSIT,
     ("USPS TrackV2 API", "MF"): ParcelStatus.IN_TRANSIT,
+    ("USPS TrackV2 API", "DG"): ParcelStatus.OUT_FOR_DELIVERY,
+    ("USPS TrackV2 API", "I0"): ParcelStatus.DELIVERED,
 }
 
 # Mapped from the code's place in the sequence, never seen on a real parcel.
@@ -89,6 +91,8 @@ _WORDING_MAP: dict[tuple[str, str], ParcelStatus] = {
     ("FullTrack API", "check-in asendia facility"): ParcelStatus.IN_TRANSIT,
     ("USPS TrackV2 API", "pre-shipment, usps awaiting item"): ParcelStatus.REGISTERED,
     ("USPS TrackV2 API", "arrived at usps regional facility"): ParcelStatus.IN_TRANSIT,
+    ("USPS TrackV2 API", "out for delivery"): ParcelStatus.OUT_FOR_DELIVERY,
+    ("USPS TrackV2 API", "delivered"): ParcelStatus.DELIVERED,
 }
 
 _KNOWN_TOP_KEYS = frozenset(
